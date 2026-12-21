@@ -1,4 +1,4 @@
-# SpliceLink (`splicelink` `v1.1.0`)
+# SpliceLink (`splicelink` `v1.1.1`)
 
 [← Back to Katana-PRISM Root](../../README.md) · [Interactive Documentation & Live Demo](https://taratype0.github.io/Katana-PRISM/#module-splicelink)
 
@@ -86,7 +86,7 @@ splicetrace \
 | :--- | :--- | :--- |
 | `--feature-cap` | `5000` | Maximum top `ExcessBioVar` events entering TOM construction |
 | `--ranking-metric` | `excess_bio_variance` | Feature ranking criterion (`excess_bio_variance` or raw `variance` baseline) |
-| `--power` | `0` (auto) | Soft-thresholding power `β` (`0` automatically selects scale-free `pick_soft_threshold`) |
+| `--power` | `6` (`0` = auto) | Soft-thresholding power `β` (defaults to `6`; set `0` to automatically select scale-free `pick_soft_threshold`) |
 | `--min-module-size` | `20` | Minimum number of splicing events required to form a non-grey module |
 | `--merge-cut-height` | `0.25` | Module eigengene dissimilarity threshold (`1 − r`) for merging closely correlated modules |
 | `--backend` | `python` | Pure-Python signed TOM + Dynamic Tree Cut (`python`, assigns all selected events) or `r-wgcna` (`blockwiseModules` reference backend) |

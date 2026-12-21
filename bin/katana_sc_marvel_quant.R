@@ -70,7 +70,7 @@ ensure_marvel_loaded <- function(tarball_path, outdir) {
     if (is.null(tarball_path) || !file.exists(tarball_path)) {
         dl_tar <- file.path(r_lib, "MARVEL_github.tar.gz")
         tryCatch({
-            utils::download.file("https://codeload.github.com/wenweixiong/MARVEL/tar.gz/refs/heads/master", dl_tar, quiet = TRUE, mode = "wb")
+            utils::download.file("https://codeload.github.com/wenweixiong/MARVEL/tar.gz/1c6a64bbf97682a236ba9340edfaf9eade98780e", dl_tar, quiet = TRUE, mode = "wb")
             if (file.exists(dl_tar) && file.info(dl_tar)$size > 10000) tarball_path <- dl_tar
         }, error = function(e) NULL)
     }

@@ -1,6 +1,6 @@
 """High-speed read-only interactive services for Katana Local & Web Workspace:
-- Unified SpliceLink 1.1.0 / scSpliceLink 1.1.0 (+ legacy CoSplice fallback)
-- Interactive SpliceTrace 1.1.0 / scSpliceTrace 1.1.0 13-channel, PWM Logo & Target Drill-down
+- Unified SpliceLink 1.1.1 / scSpliceLink 1.1.1 (+ legacy CoSplice fallback)
+- Interactive SpliceTrace 1.1.1 / scSpliceTrace 1.1.1 13-channel, PWM Logo & Target Drill-down
 - Expression × Splicing (DEG × DAS) Quadrant Explorer
 - Multi-Contrast Rescue / Concordance Logic Filter
 - Single-Cell Smart-seq3 Dual Manifold Explorer
@@ -100,7 +100,7 @@ def _bh_fdr_vec(p_arr: pd.Series | np.ndarray) -> np.ndarray:
 
 
 # ---------------------------------------------------------------------------
-# 1. Unified SpliceLink 1.1.0 / scSpliceLink 1.1.0 + Legacy CoSplice Network
+# 1. Unified SpliceLink 1.1.1 / scSpliceLink 1.1.1 + Legacy CoSplice Network
 # ---------------------------------------------------------------------------
 def unified_network(context, comparison: str = "", scope: str = "") -> dict[str, Any]:
     from scipy import stats as _sp_stats
@@ -554,7 +554,7 @@ def unified_network(context, comparison: str = "", scope: str = "") -> dict[str,
         return {
             "available": True,
             "v2_mode": True,
-            "engine": "scSpliceLink 1.1.0" if is_sc else "SpliceLink 1.1.0",
+            "engine": "scSpliceLink 1.1.1" if is_sc else "SpliceLink 1.1.1",
             "active_scope": active_scope,
             "available_scopes": available_scopes,
             "comparison_id": comparison or (active_cids[0] if active_cids else ""),
@@ -665,7 +665,7 @@ def unified_network(context, comparison: str = "", scope: str = "") -> dict[str,
         return {
             "available": False,
             "v2_mode": True,
-            "engine": "scSpliceLink 1.1.0" if is_sc else "SpliceLink 1.1.0",
+            "engine": "scSpliceLink 1.1.1" if is_sc else "SpliceLink 1.1.1",
             "reason": (
                 f"Co-splicing module discovery was not executed for this bundle ({len(context.manifest.samples)} samples across "
                 f"{len({s.condition for s in context.manifest.samples})} conditions). Unsupervised scale-free TOM network inference "
@@ -689,7 +689,7 @@ def unified_network(context, comparison: str = "", scope: str = "") -> dict[str,
 
 
 # ---------------------------------------------------------------------------
-# 2. Interactive SpliceTrace 1.1.0 / scSpliceTrace 1.1.0 Workbench
+# 2. Interactive SpliceTrace 1.1.1 / scSpliceTrace 1.1.1 Workbench
 # ---------------------------------------------------------------------------
 def _load_bundled_pwms() -> dict[str, dict[str, Any]]:
     """Load curated 170 Human+Mouse RBP PWMs from bundled offline resources."""

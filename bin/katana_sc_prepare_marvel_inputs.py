@@ -533,7 +533,7 @@ def main() -> int:
     pheno = md.copy()
     if "sample.id" in pheno.columns:
         pheno = pheno.drop(columns=["sample.id"])
-    pheno.insert(0, "sample.id", pheno[cid_col].astype(str).str.strip())
+    pheno.insert(0, "sample.id", md[cid_col].astype(str).str.strip())
     pheno = pheno.drop_duplicates("sample.id").reset_index(drop=True)
     pheno.to_csv(args.outdir / "marvel_pheno.tsv", sep="\t", index=False)
 

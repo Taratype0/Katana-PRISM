@@ -1,6 +1,6 @@
 """SpliceTrace 1.0 gene-block randomization with dual exact FWER & symmetric multi-PWM pivotal calibration.
 
-Key mathematical upgrades over v1.1.0:
+Key mathematical upgrades over v1.1.1:
 1. Dedicated Whole-Region Exact Westfall-Young Max-Z FWER (`window_nt == 0`):
    eliminates the 1.23M sliding-window BH dilution bug and rescues diffuse
    exonic/intronic regulators (e.g. SRSF1) with exact finite-sample FWER control.

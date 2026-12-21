@@ -85,7 +85,7 @@ def prepare_task(request, output_dir, resources=None):
         'Option B (Bulk server auto-binding via --bams_dir + --gtf):\n  ' + command + '\n\n'
         'Option C (Single-Cell multiplexed BAM via --sc_bam + --sc_barcode_shares + --gtf):\n'
         '  nextflow run main.nf -entry TARGETS --target_request request.zip --sc_bam /path/to/sc.bam --sc_barcode_shares /path/to/shares.tsv --gtf /path/to/annotation.gtf --outdir results -work-dir work\n\n'
-        'Use -c site.config (e.g. -profile apptainer --katana_container /path/to/katana-prism-1.1.0.sif) and -resume to resume. '
+        'Use -c site.config (e.g. -profile apptainer --katana_container /path/to/katana-prism-1.1.1.sif) and -resume to resume. '
         'No upstream alignment or statistical refit is launched. Reopen results/targets_report/REPORT.zip (or target_report/result-manifest.json) in Katana-Studio.\n',
         encoding='utf-8',
     )

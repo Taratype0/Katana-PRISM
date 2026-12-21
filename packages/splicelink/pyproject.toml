@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "splicelink"
-version = "1.1.0"
+version = "1.1.1"
 description = "SpliceLink: Bulk Excess-BioVar debiased signed TOM co-splicing network and hub discovery"
 readme = "README.md"
 requires-python = ">=3.10"

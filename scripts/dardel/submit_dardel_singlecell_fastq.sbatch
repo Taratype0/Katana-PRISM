@@ -65,10 +65,10 @@ export NXF_OPTS="-Xms256m -Xmx2g"
 
 mkdir -p "${RUN_DIR}/results/pipeline_info" "${RUN_DIR}/work" "${NXF_HOME}" "${PRISM}/.cache/numba" "${PRISM}/containers"
 
-# Ensure Katana-PRISM 1.1.0 SIF image is cached on Klemming
-SIF_PATH="${PRISM}/containers/katana-prism-1.1.0.sif"
+# Ensure Katana-PRISM 1.1.1 SIF image is cached on Klemming
+SIF_PATH="${PRISM}/containers/katana-prism-1.1.1.sif"
 if [[ ! -s "${SIF_PATH}" ]]; then
-    apptainer pull "${SIF_PATH}" docker://ghcr.io/taratype0/katana-prism:1.1.0
+    apptainer pull "${SIF_PATH}" docker://ghcr.io/taratype0/katana-prism:1.1.1
 fi
 
 EXTRA_ARGS=()

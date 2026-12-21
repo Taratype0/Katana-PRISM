@@ -570,3 +570,90 @@ def test_splicemanifold_ps_das_and_pipeline_guards(tmp_path: Path) -> None:
     val_mod = importlib.util.module_from_spec(val_spec)
     val_spec.loader.exec_module(val_mod)
     assert "mouse_id" in val_mod.BIO_UNIT_ALIASES
+
+
+def test_v111_marvel_prep_cli_handles_sample_id_as_cell_column(tmp_path: Path) -> None:
+    """Round-2 regression: metadata whose cell column IS literally `sample.id` must not KeyError."""
+    gtf_p = tmp_path / "mini.gtf"
+    gtf_p.write_text(
+        'chr1\ttest\texon\t101\t200\t.\t+\t.\tgene_id "ENSG0001"; transcript_id "ENST0001"; gene_name "G1"; gene_type "protein_coding";\n'
+        'chr1\ttest\texon\t301\t400\t.\t+\t.\tgene_id "ENSG0001"; transcript_id "ENST0001"; gene_name "G1"; gene_type "protein_coding";\n'
+        'chr1\ttest\texon\t501\t600\t.\t+\t.\tgene_id "ENSG0001"; transcript_id "ENST0001"; gene_name "G1"; gene_type "protein_coding";\n',
+        encoding="utf-8",
+    )
+    fromgtf_dir = tmp_path / "fromgtf"
+    fromgtf_dir.mkdir()
+    pd.DataFrame([{
+        "ID": 1, "GeneID": "ENSG0001", "geneSymbol": "G1", "chr": "chr1", "strand": "+",
+        "exonStart_0base": 300, "exonEnd": 400,
+        "upstreamES": 100, "upstreamEE": 200, "downstreamES": 500, "downstreamEE": 600,
+    }]).to_csv(fromgtf_dir / "fromGTF.SE.txt", sep="\t", index=False)
+
+    sj_dir = tmp_path / "sj_raw"
+    sj_dir.mkdir()
+    (sj_dir / "barcodes.tsv").write_text("C1\nC2\n", encoding="utf-8")
+    (sj_dir / "features.tsv").write_text("chr1\t201\t300\t1\t1\t1\t10\t0\t20\nchr1\t401\t500\t1\t1\t1\t10\t0\t20\n", encoding="utf-8")
+    (sj_dir / "matrix.mtx").write_text("%%MatrixMarket matrix coordinate integer general\n2 2 4\n1 1 8\n2 1 8\n1 2 9\n2 2 9\n", encoding="utf-8")
+
+    meta_p = tmp_path / "pheno_sample_id.tsv"
+    pd.DataFrame({
+        "sample.id": ["C1", "C2"],
+        "condition": ["Ctrl", "Stim"],
+        "donor_id": ["D1", "D1"],
+        "cell_type": ["T", "T"],
+    }).to_csv(meta_p, sep="\t", index=False)
+
+    out_dir = tmp_path / "marvel_prep_out"
+    res = subprocess.run([
+        sys.executable, str(ROOT / "bin" / "katana_sc_prepare_marvel_inputs.py"),
+        "--gtf", str(gtf_p),
+        "--fromgtf-dir", str(fromgtf_dir),
+        "--sj-dir", str(sj_dir),
+        "--metadata", str(meta_p),
+        "--outdir", str(out_dir),
+    ], capture_output=True, text=True)
+    assert res.returncode == 0, f"CLI crashed: {res.stderr}\n{res.stdout}"
+    pheno_out = pd.read_csv(out_dir / "marvel_pheno.tsv", sep="\t")
+    assert list(pheno_out.columns)[0] == "sample.id"
+    assert list(pheno_out.columns).count("sample.id") == 1
+    assert pheno_out["sample.id"].tolist() == ["C1", "C2"]
+
+
+def test_v111_splicelink_small_n_white_noise_and_structured_recovery() -> None:
+    """Round-2 fix: n=10..12 IID Beta(2,2) white noise yields 0 modules while structured 2-module cohort recovers modules."""
+    from splicelink.network import fit_splicelink
+
+    for n_samp in (10, 12):
+        meta = pd.DataFrame({
+            "sample_id": [f"S{i}" for i in range(n_samp)],
+            "biological_sample_id": [f"D{i}" for i in range(n_samp)],
+        })
+        ev_ids = [f"EV{j}" for j in range(200)]
+        for seed in range(10):
+            rng = np.random.default_rng(7000 + n_samp * 100 + seed)
+            psi_noise = pd.DataFrame(rng.beta(2.0, 2.0, size=(200, n_samp)), index=ev_ids, columns=meta["sample_id"])
+            asg = fit_splicelink(psi_noise, meta=meta, min_module_size=15, backend="python")
+            assert int((asg["module"] > 0).sum()) == 0, f"White noise n={n_samp} seed={seed} fabricated modules!"
+
+        # Structured 2-module signal at n_samp must still recover real modules
+        rng_s = np.random.default_rng(8000 + n_samp)
+        X = rng_s.beta(2.0, 2.0, size=(200, n_samp))
+        z1 = rng_s.normal(0.0, 1.0, size=n_samp)
+        z2 = rng_s.normal(0.0, 1.0, size=n_samp)
+        X[:35] = np.clip(0.5 + 0.22 * z1[None, :] + rng_s.normal(0.0, 0.05, size=(35, n_samp)), 0.01, 0.99)
+        X[35:70] = np.clip(0.5 + 0.22 * z2[None, :] + rng_s.normal(0.0, 0.05, size=(35, n_samp)), 0.01, 0.99)
+        psi_sig = pd.DataFrame(X, index=ev_ids, columns=meta["sample_id"])
+        asg_sig = fit_splicelink(psi_sig, meta=meta, min_module_size=15, backend="python")
+        assert int((asg_sig["module"] > 0).sum()) >= 50
+
+
+def test_v111_cli_selenocysteine_flag_and_marvel_pinned_sha() -> None:
+    """Verify --selenocysteine-mode flag is exposed on both CLIs and MARVEL fallback URL is SHA-pinned."""
+    for mod_name in ("splicetrace.cli", "scsplicetrace.cli"):
+        proc = subprocess.run([sys.executable, "-m", mod_name, "--help"], capture_output=True, text=True, check=True)
+        assert "--selenocysteine-mode" in proc.stdout
+        assert "recode" in proc.stdout
+
+    r_txt = (ROOT / "bin" / "katana_sc_marvel_quant.R").read_text(encoding="utf-8")
+    assert "refs/heads/master" not in r_txt
+    assert "1c6a64bbf97682a236ba9340edfaf9eade98780e" in r_txt

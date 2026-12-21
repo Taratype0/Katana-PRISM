@@ -1,4 +1,4 @@
-# Katana Studio & Katana Report (`katana-studio` `v1.1.0`)
+# Katana Studio & Katana Report (`katana-studio` `v1.1.1`)
 
 [← Back to Katana-PRISM Root](../../README.md) · [Open Live Bulk Report](https://taratype0.github.io/Katana-PRISM/bulk/REPORT.html) · [Open Live Single-Cell Report](https://taratype0.github.io/Katana-PRISM/singlecell/REPORT.html)
 

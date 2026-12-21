@@ -1,4 +1,4 @@
-# scSpliceLink (`scsplicelink` `v1.1.0`)
+# scSpliceLink (`scsplicelink` `v1.1.1`)
 
 [← Back to Katana-PRISM Root](../../README.md) · [Interactive Documentation & Live Demo](https://taratype0.github.io/Katana-PRISM/#module-scsplicelink)
 
@@ -79,7 +79,7 @@ scsplicelink \
 | Option | Default | Description |
 | :--- | :--- | :--- |
 | `--donor-col` | auto | Explicit biological donor/animal column name (`donor_id`, `mouse_id`, `subject`, etc.) |
-| `--select-budget` | `1000` | Top-`K` single-cell events/isoforms selected prior to TOM construction (`0` = keep all QC-eligible features) |
+| `--select-budget` | `1500` | Top-`K` single-cell events/isoforms selected prior to TOM construction (`0` = keep all QC-eligible features) |
 | `--selector` | `hybrid_manifold_excess_bio_var` | Feature selector: `hybrid_manifold_excess_bio_var`, `reliability_excess_bio_var`, or `excess_bio_var` |
 | `--level` | `cell_state_distribution` | Aggregation/correlation regime (`between_donor`, `cell_state_distribution`, or `within_state_cell`) |
 | `--min-module-size` | `15` | Minimum assigned events required to form a non-grey single-cell co-splicing module |

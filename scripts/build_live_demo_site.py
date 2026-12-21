@@ -1,4 +1,4 @@
-"""Build the complete static GitHub Pages interactive demo site (`_site/`) for Katana-PRISM v1.1.0.
+"""Build the complete static GitHub Pages interactive demo site (`_site/`) for Katana-PRISM v1.1.1.
 
 Generates two self-contained, 8-chapter interactive HTML showcase reports (Bulk RNA-seq + Single-Cell Smart-seq3)
 plus all interactive sub-workbenches (`CANDIDATE_GENE_WORKBENCH.html`, `SPLICE_NETWORK_EXPLORER.html`, `PSI_MATRIX.html`)
@@ -62,7 +62,7 @@ def build_site(out_dir: Path) -> None:
         _polish_showcase_titles(
             bulk_dir,
             "Katana-PRISM Bulk One-Click Reference Dummy Study (Mouse Cortical Splicing)",
-            "Katana-PRISM Reference Benchmark Showcase — Cortical Rbfox1-KO × Activity Splicing (Bulk RNA-seq, v1.1.0)",
+            "Katana-PRISM Reference Benchmark Showcase — Cortical Rbfox1-KO × Activity Splicing (Bulk RNA-seq, v1.1.1)",
         )
 
         sc_dir = out_dir / "singlecell"
@@ -70,7 +70,7 @@ def build_site(out_dir: Path) -> None:
         _polish_showcase_titles(
             sc_dir,
             "Katana-PRISM Single-Cell One-Click Reference Dummy Study (Mouse Neuronal Subtypes)",
-            "Katana-PRISM Reference Benchmark Showcase — Neuronal Subtype Splicing & Donor Inference (Smart-seq3, v1.1.0)",
+            "Katana-PRISM Reference Benchmark Showcase — Neuronal Subtype Splicing & Donor Inference (Smart-seq3, v1.1.1)",
         )
 
         for label, rdir, man in (("BULK", bulk_dir, m_bulk), ("SINGLE-CELL", sc_dir, m_sc)):

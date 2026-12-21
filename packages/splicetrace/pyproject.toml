@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "splicetrace"
-version = "1.1.0"
-description = "SpliceTrace: Bulk cis-regulatory 170-RBP PWM splicing map, module bridge, 50-nt EJC NMD and UniProt domain consequence engine"
+version = "1.1.1"
+description = "SpliceTrace: Bulk cis-regulatory 169-human / 168-mouse RBP (621 PWM) splicing map, module bridge, 50-nt EJC NMD and UniProt domain consequence engine"
 readme = "README.md"
 requires-python = ">=3.10"
 license = {text = "MIT"}

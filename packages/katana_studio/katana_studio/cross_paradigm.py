@@ -2727,7 +2727,7 @@ def cli_main(argv: list[str] | None = None) -> int:
     if args.emit_versions_yml is not None:
         vp = Path(args.emit_versions_yml)
         vp.parent.mkdir(parents=True, exist_ok=True)
-        vp.write_text(f'"{args.process_name}":\n    katana-cross-paradigm: "1.1.0"\n    python: "{platform.python_version()}"\n', encoding="utf-8")
+        vp.write_text(f'"{args.process_name}":\n    katana-cross-paradigm: "1.1.1"\n    python: "{platform.python_version()}"\n', encoding="utf-8")
     print(json.dumps({"available": res.get("available", False), "contrasts": len(res.get("results", {}))}))
     return 0
 

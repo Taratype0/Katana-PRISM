@@ -1,4 +1,4 @@
-# scSpliceTrace (`scsplicetrace` `v1.1.0`)
+# scSpliceTrace (`scsplicetrace` `v1.1.1`)
 
 [← Back to Katana-PRISM Root](../../README.md) · [Interactive Documentation & Live Demo](https://taratype0.github.io/Katana-PRISM/#module-scsplicetrace)
 

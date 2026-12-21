@@ -1,4 +1,4 @@
-"""Standalone CLI for splicetrace (1.1.0) — Package & nf-core unified interface."""
+"""Standalone CLI for splicetrace (1.1.1) — Package & nf-core unified interface."""
 from __future__ import annotations
 
 import argparse
@@ -20,7 +20,7 @@ from splicetrace.rmats_io import _find_enclosing_bundle, load_rmats_measurable_e
 from splicetrace.rna_forms import IndexedFasta, compute_flank_gc_fast, extract_event_rna, trace_motif_instances
 from splicetrace.scanner import run_splicetrace_scan
 
-__version__ = "1.1.0"
+__version__ = "1.1.1"
 
 
 def write_nfcore_versions_yml(path: Path | str, process_name: str = "KATANA_SPLICETRACE") -> None:
@@ -208,6 +208,7 @@ def _run_gtf_and_5plots(
     species: str,
     contrast_label: str = "contrast",
     written_files: list[Path] | None = None,
+    selenocysteine_mode: str = "conditional",
 ) -> dict:
     prot_df = trace_protein_and_nmd_consequences(
         _prioritize_events_for_protein_trace(ev_df, max_events=500),
@@ -215,6 +216,7 @@ def _run_gtf_and_5plots(
         fasta_path,
         indexed_fasta_cls=IndexedFasta,
         species=species,
+        selenocysteine_mode=selenocysteine_mode,
     )
     prot_p = out_dir / "protein_and_nmd_consequences.tsv"
     prot_df.to_csv(prot_p, sep="\t", index=False)
@@ -266,7 +268,7 @@ def _run_gtf_and_5plots(
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog="splicetrace",
-        description="SpliceTrace 1.1.0: Bulk AS RBP discovery, mature-mRNA motif, SpliceLink bridge & GTF/UniProt ORF/NMD suite.",
+        description="SpliceTrace 1.1.1: Bulk AS RBP discovery, mature-mRNA motif, SpliceLink bridge & GTF/UniProt ORF/NMD suite.",
     )
     parser.add_argument("--version", action="version", version=f"splicetrace {__version__}")
     parser.add_argument("--rmats", type=Path, default=None, help="rMATS directory, .tar.gz archive, or measurable events table")
@@ -278,6 +280,12 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--events", type=Path, default=None, help="Standalone event coordinate table for --gtf or --splicelink-modules runs")
     parser.add_argument("--fasta", type=Path, required=False, help="Indexed reference genome FASTA (.fa with .fa.fai)")
     parser.add_argument("--gtf", type=Path, default=None, help="Optional annotation GTF (.gtf[.gz]) for ORF, frameshift, 50-nt EJC NMD & UniProt consequences + 5 plots")
+    parser.add_argument(
+        "--selenocysteine-mode",
+        choices=["conditional", "recode", "ignore"],
+        default="conditional",
+        help="GTF Selenocysteine (UGA->Sec) handling: 'conditional' (default) keeps standard-stop primary TSV columns and stores Sec-recoded translation in architecture_json; 'recode' writes Sec-recoded translation directly into primary TSV columns; 'ignore' disables Sec tracking",
+    )
     parser.add_argument("--allow-reference-reannotation", action="store_true", help="Allow running with FASTA/GTF differing from the bundle reference audit SHA256 and record re-annotation in receipt")
     parser.add_argument("--splicelink-modules", type=Path, default=None, help="Optional SpliceLink module_assignments.tsv for Cross-Module RBP motif bridge")
     parser.add_argument("--splicelink-scores", type=Path, default=None, help="Optional SpliceLink module_scores.tsv for eigengene x RBP expression correlation")
@@ -412,7 +420,7 @@ def main(argv: list[str] | None = None) -> int:
                 fg_prot_ev = rescue_res.event_contrasts[rescue_res.event_contrasts["_is_fg"]]
                 c_lbl = str(args.contrast_id or final_out_dir.name or "contrast")
                 if not fg_prot_ev.empty:
-                    receipt.update(_run_gtf_and_5plots(fg_prot_ev, rescue_res.mature_consequences, args.gtf, args.fasta, out_dir, args.species, contrast_label=c_lbl, written_files=written_files))
+                    receipt.update(_run_gtf_and_5plots(fg_prot_ev, rescue_res.mature_consequences, args.gtf, args.fasta, out_dir, args.species, contrast_label=c_lbl, written_files=written_files, selenocysteine_mode=args.selenocysteine_mode))
                 else:
                     receipt.update({"protein_consequences_evaluated": 0, "nmd_switch_events": 0, "uniprot_domain_hits": 0})
 
@@ -489,7 +497,7 @@ def main(argv: list[str] | None = None) -> int:
                 if "dpsi" not in fg.columns:
                     fg["dpsi"] = 0.0
                 c_lbl = str(args.contrast_id or final_out_dir.name or "contrast")
-                receipt.update(_run_gtf_and_5plots(fg, conseq_fg, args.gtf, args.fasta, out_dir, args.species, contrast_label=c_lbl, written_files=written_files))
+                receipt.update(_run_gtf_and_5plots(fg, conseq_fg, args.gtf, args.fasta, out_dir, args.species, contrast_label=c_lbl, written_files=written_files, selenocysteine_mode=args.selenocysteine_mode))
 
         elif args.events is not None and (args.gtf is not None or args.splicelink_modules is not None):
             ev_only = _read_table(args.events).copy()
@@ -499,7 +507,7 @@ def main(argv: list[str] | None = None) -> int:
             receipt = {"version": __version__, "library": lib.name, "mode": "consequences_or_bridge_only", "status": "complete", "contrast_id": eff_contrast_id, "active_threads": int(active_threads)}
             if args.gtf is not None:
                 c_lbl = str(args.contrast_id or final_out_dir.name or "contrast")
-                receipt.update(_run_gtf_and_5plots(ev_only, pd.DataFrame(), args.gtf, args.fasta, out_dir, args.species, contrast_label=c_lbl, written_files=written_files))
+                receipt.update(_run_gtf_and_5plots(ev_only, pd.DataFrame(), args.gtf, args.fasta, out_dir, args.species, contrast_label=c_lbl, written_files=written_files, selenocysteine_mode=args.selenocysteine_mode))
         else:
             parser.error("Provide --rmats, --foreground/--background, --events (with --gtf or --splicelink-modules), or a library flag (--list-rbps).")
 

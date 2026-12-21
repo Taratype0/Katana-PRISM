@@ -487,9 +487,7 @@ def fit_splicelink(
     lam1_mp = (s1_mp ** 2) / max(float(n_samp_mat - 1), 1.0)
     df_mp = max(eff_n_mp - 1.0, 1.0)
     mp_edge = ((np.sqrt(float(n_ev_mat)) + np.sqrt(df_mp)) ** 2) / df_mp
-    ti_m, tj_m = np.triu_indices(n_ev_mat, k=1)
-    q99_tom = float(np.quantile(tom[ti_m, tj_m], 0.99)) if len(ti_m) > 0 else 0.0
-    if lam1_mp <= 1.15 * mp_edge and q99_tom < 0.12:
+    if lam1_mp <= 1.15 * mp_edge:
         final_mods = np.zeros(n_ev_mat, dtype=int)
         kme = np.full(n_ev_mat, np.nan, dtype=float)
     else:

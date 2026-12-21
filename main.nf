@@ -4,7 +4,7 @@ nextflow.enable.dsl = 2
 /*
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     Katana (nf-core style Alternative Splicing, Isoform & Cis-Regulatory Pipeline)
-    Repository: Katana-PRISM | Version: 1.1.0
+    Repository: Katana-PRISM | Version: 1.1.1
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     Two decoupled yet convergent execution paradigms:
       1. End-to-End Scheduled Execution via Nextflow (`main.nf`):
@@ -63,7 +63,7 @@ workflow {
     if (params.help) {
         log.info """
         ================================================================================
-         Katana-PRISM — Alternative Splicing & Cis-Regulatory Discovery Pipeline (1.1.0)
+         Katana-PRISM — Alternative Splicing & Cis-Regulatory Discovery Pipeline (1.1.1)
         ================================================================================
          Usage:
            1) Full Bulk End-to-End (FASTQ or BAM -> MultiQC/STAR/Salmon/rMATS/DEXSeq -> SpliceManifold + SpliceLink + SpliceTrace + Katana Report):

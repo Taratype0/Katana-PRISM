@@ -1,4 +1,4 @@
-"""Standalone CLI for scsplicelink (1.1.0) — Smart-seq3 support-precision co-splicing network & modules."""
+"""Standalone CLI for scsplicelink (1.1.1) — Smart-seq3 support-precision co-splicing network & modules."""
 from __future__ import annotations
 
 import argparse
@@ -15,7 +15,7 @@ from scsplicelink.qc_and_selection import (
     select_sc_events,
 )
 
-__version__ = "1.1.0"
+__version__ = "1.1.1"
 def write_nfcore_versions_yml(path: Path | str, process_name: str = "KATANA_SCSPLICELINK") -> None:
     """Emit standard nf-core `versions.yml` recording tool and Python versions."""
     import platform
@@ -23,7 +23,7 @@ def write_nfcore_versions_yml(path: Path | str, process_name: str = "KATANA_SCSP
     p.parent.mkdir(parents=True, exist_ok=True)
     yml = (
         f'"{process_name}":\n'
-        f'    scsplicelink: "1.1.0"\n'
+        f'    scsplicelink: "1.1.1"\n'
         f'    python: "{platform.python_version()}"\n'
     )
     p.write_text(yml, encoding="utf-8")
@@ -32,7 +32,7 @@ def write_nfcore_versions_yml(path: Path | str, process_name: str = "KATANA_SCSP
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(
         prog="scsplicelink",
-        description="scSpliceLink 1.1.0: Smart-seq3 Hybrid-Manifold ExcessBioVar & support-precision TOM co-splicing network.",
+        description="scSpliceLink 1.1.1: Smart-seq3 Hybrid-Manifold ExcessBioVar & support-precision TOM co-splicing network.",
     )
     p.add_argument("--version", action="version", version=f"scsplicelink {__version__}")
     p.add_argument("--usage", type=Path, required=False, help="TSV(.gz): cell_id rows x event_id columns observed usage")

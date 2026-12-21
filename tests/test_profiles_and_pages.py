@@ -1,4 +1,4 @@
-"""Verification tests for `-profile test`, `-profile test_sc`, GitHub Pages demo workflow, and v1.1.0 metadata."""
+"""Verification tests for `-profile test`, `-profile test_sc`, GitHub Pages demo workflow, and v1.1.1 metadata."""
 from __future__ import annotations
 
 import json
@@ -15,11 +15,11 @@ for pkg in ("katana_studio", "splicemanifold", "splicelink", "splicetrace", "scs
 
 def test_version_and_pages_metadata_consistency() -> None:
     cff = (REPO_ROOT / "CITATION.cff").read_text(encoding="utf-8")
-    assert 'version: "1.1.0"' in cff
+    assert 'version: "1.1.1"' in cff
 
     main_nf = (REPO_ROOT / "main.nf").read_text(encoding="utf-8")
-    assert "Version: 1.1.0" in main_nf
-    assert "(1.1.0)" in main_nf
+    assert "Version: 1.1.1" in main_nf
+    assert "(1.1.1)" in main_nf
 
     nf_cfg = (REPO_ROOT / "nextflow.config").read_text(encoding="utf-8")
     assert "includeConfig 'conf/test.config'" in nf_cfg

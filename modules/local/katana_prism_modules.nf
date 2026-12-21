@@ -1,4 +1,4 @@
-// Native nf-core DSL2 processes invoking Katana-PRISM's independent 1.1.0 analytical packages:
+// Native nf-core DSL2 processes invoking Katana-PRISM's independent 1.1.1 analytical packages:
 // Bulk RNA-seq:
 //   - SPLICEMANIFOLD : PS-DAS qualification + Empirical-Bayes PSI Clustermap / PERMANOVA PCA / Event-PSI UMAP (`splicemanifold`)
 //   - SPLICELINK      : Excess-BioVar debiased signed TOM co-splicing network & hub modules (`splicelink`)

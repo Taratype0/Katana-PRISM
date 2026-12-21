@@ -40,7 +40,8 @@ def unit_robust_audit(
         x = x.where(read_support.ge(min_reads))
         t_mat = read_support.where(read_support.ge(min_reads)).to_numpy(dtype=float)
 
-    # Harmonized inverse-replicate observation weights matching _derive_unit_sample_weights in network.py
+    # Harmonized inverse-replicate observation weights per (biological_sample_id, condition) stratum
+    # (equal weight per donor-condition replicate; matches _derive_unit_sample_weights in network.py)
     if "condition" in meta_idx.columns and int(meta_idx["condition"].astype(str).nunique()) >= 2:
         w_keys = meta_idx["biological_sample_id"].astype(str).str.strip() + "||" + meta_idx["condition"].astype(str).str.strip()
     else:

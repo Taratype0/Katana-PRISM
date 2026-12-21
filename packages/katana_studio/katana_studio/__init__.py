@@ -1,7 +1,7 @@
-"""Katana Studio & Katana Report (1.1.0) — Executive Splicing Synthesis & Interactive Workbench."""
+"""Katana Studio & Katana Report (1.1.1) — Executive Splicing Synthesis & Interactive Workbench."""
 from katana_studio.report_builder import open_workspace, run_bulk, run_report_from_nextflow, run_single_cell
 
-__version__ = "1.1.0"
+__version__ = "1.1.1"
 
 __all__ = [
     "__version__",

@@ -31,7 +31,7 @@ def _brand_new_report(directory):
 
 
 class SeRbpImpactWorkflow(WorkflowBase):
-    version = "1.1.0"
+    version = "1.1.1"
     definition = WorkflowDefinition(
         workflow_id="prioritize.se_rbp_impact", workspace_id="prioritize",
         label="Katana SpliceTrace: legacy SE fixed-site enrichment",

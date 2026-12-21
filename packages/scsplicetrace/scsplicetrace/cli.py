@@ -1,4 +1,4 @@
-"""Standalone CLI for scsplicetrace (1.1.0) with Extensible Motif Library, Module Bridge & GTF/UniProt Proteome Viz."""
+"""Standalone CLI for scsplicetrace (1.1.1) with Extensible Motif Library, Module Bridge & GTF/UniProt Proteome Viz."""
 from __future__ import annotations
 
 import argparse
@@ -28,7 +28,7 @@ from scsplicetrace.sequence_and_consequence import (
 )
 from scsplicetrace.target_and_psi_models import rank_rbp_target_events
 
-__version__ = "1.1.0"
+__version__ = "1.1.1"
 
 
 def write_nfcore_versions_yml(path: Path | str, process_name: str = "KATANA_SCSPLICETRACE") -> None:
@@ -118,7 +118,7 @@ def handle_library_management_commands(args: argparse.Namespace) -> tuple[bool, 
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(
         prog="scsplicetrace",
-        description="scSpliceTrace 1.1.0: Smart-seq3 RBP discovery, mature-mRNA motif, Module Bridge & GTF/UniProt Proteome Consequences.",
+        description="scSpliceTrace 1.1.1: Smart-seq3 RBP discovery, mature-mRNA motif, Module Bridge & GTF/UniProt Proteome Consequences.",
     )
     p.add_argument("--version", action="version", version=f"scsplicetrace {__version__}")
     p.add_argument("--events", type=Path, required=False)
@@ -126,6 +126,12 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--metadata", type=Path, required=False)
     p.add_argument("--fasta", type=Path, required=False)
     p.add_argument("--gtf", type=Path, default=None, help="Optional GTF/GTF.gz for automated single-cell ORF/NMD/UniProt consequences & 5-style figures")
+    p.add_argument(
+        "--selenocysteine-mode",
+        choices=["conditional", "recode", "ignore"],
+        default="conditional",
+        help="GTF Selenocysteine (UGA->Sec) handling: 'conditional' (default) keeps standard-stop primary TSV columns and stores Sec-recoded translation in architecture_json; 'recode' writes Sec-recoded translation directly into primary TSV columns; 'ignore' disables Sec tracking",
+    )
     p.add_argument("--splicelink-modules", type=Path, default=None, help="Optional scsplicelink_modules.tsv to bridge SC-SpliceLink modules -> RBP motifs")
     p.add_argument("--expression", "--rbp-expression", dest="expression", type=Path, default=None, help="Optional single-cell/cohort expression matrix or summary table for RBP paralog disambiguation")
     p.add_argument("--min-rbp-expr", type=float, default=1.0, help="Minimum mean expression to flag an RBP as expressed (default: 1.0)")
@@ -342,7 +348,12 @@ def main(argv: list[str] | None = None) -> int:
                     ev_for_prot["dpsi"] = 0.0
 
             p_df = trace_protein_and_nmd_consequences(
-                ev_for_prot, args.gtf, args.fasta, indexed_fasta_cls=IndexedFasta, species=args.species
+                ev_for_prot,
+                args.gtf,
+                args.fasta,
+                indexed_fasta_cls=IndexedFasta,
+                species=args.species,
+                selenocysteine_mode=args.selenocysteine_mode,
             )
             prot_p = out / "sc_protein_and_nmd_consequences.tsv"
             p_df.to_csv(prot_p, sep="\t", index=False)

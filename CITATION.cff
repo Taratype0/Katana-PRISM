@@ -2,8 +2,8 @@ cff-version: 1.2.0
 title: "Katana-PRISM: an integrated framework for alternative splicing analysis across bulk and full-length single-cell RNA-seq"
 message: "If you use Katana-PRISM in your research, please cite it using the metadata below."
 type: software
-version: "1.1.0"
-doi: "10.5281/zenodo.25462358"
+version: "1.1.1"
+doi: "10.5281/zenodo.25289384"
 identifiers:
   - type: doi
     value: "10.5281/zenodo.25289384"
@@ -14,7 +14,7 @@ identifiers:
   - type: doi
     value: "10.5281/zenodo.25289495"
     description: "Archival Zenodo DOI for manuscript submission snapshot v1.0.9"
-date-released: "2026-12-20"
+date-released: "2026-12-21"
 license: MIT
 repository-code: "https://github.com/Taratype0/Katana-PRISM"
 url: "https://taratype0.github.io/Katana-PRISM/"
